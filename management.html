@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Management Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <h2>Management Portal</h2>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+  </div>
+
+  <script>
+    // Check authentication on page load
+    const currentUser = checkAuth();
+    if (currentUser && currentUser.role !== 'management') {
+      alert('Access denied. Management role required.');
+      logout();
+    }
+  </script>
+
+  <section>
+    <h3>Product Management</h3>
+    <button onclick="addProduct()">Add Product</button>
+    <button onclick="editProduct()">Edit Product</button>
+    <button onclick="deleteProduct()">Delete Product</button>
+  </section>
+
+  <section>
+    <h3>Order Management</h3>
+    <button onclick="viewOrders()">View Orders</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <h2>User Portal</h2>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+  </div>
+
+  <script>
+    // Check authentication on page load
+    const currentUser = checkAuth();
+    if (currentUser && currentUser.role !== 'user') {
+      alert('Access denied. User role required.');
+      logout();
+    }
+  </script>
+  <div class="products">
+    <h3>Available Products</h3>
+    <ul>
+      <li onclick="viewProduct('Product A')">Product A</li>
+      <li onclick="viewProduct('Product B')">Product B</li>
+    </ul>
+  </div>
+
+  <div id="productDetails"></div>
+  <button id="orderBtn" style="display:none;" onclick="placeOrder()">Place Order</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
